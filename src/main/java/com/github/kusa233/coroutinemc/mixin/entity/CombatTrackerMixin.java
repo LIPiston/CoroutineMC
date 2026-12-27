@@ -1,4 +1,4 @@
-package com.github.kusa233.coroutinemc.mixin;
+package com.github.kusa233.coroutinemc.mixin.entity;
 
 import net.minecraft.world.damagesource.CombatTracker;
 import org.spongepowered.asm.mixin.Mixin;

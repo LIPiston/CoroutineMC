@@ -1,4 +1,4 @@
-package com.github.kusa233.coroutinemc.mixin;
+package com.github.kusa233.coroutinemc.mixin.level;
 
 import com.github.kusa233.coroutinemc.tick.TickScheduler;
 import net.minecraft.core.BlockPos;

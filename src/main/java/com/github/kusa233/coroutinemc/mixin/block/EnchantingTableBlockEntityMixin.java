@@ -1,4 +1,4 @@
-package com.github.kusa233.coroutinemc.mixin;
+package com.github.kusa233.coroutinemc.mixin.block;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

@@ -1,4 +1,4 @@
-package com.github.kusa233.coroutinemc.mixin;
+package com.github.kusa233.coroutinemc.mixin.entity;
 
 import com.github.kusa233.coroutinemc.tick.TickScheduler;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;

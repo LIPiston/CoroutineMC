@@ -1,4 +1,4 @@
-package com.github.kusa233.coroutinemc.mixin;
+package com.github.kusa233.coroutinemc.mixin.accessor;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;

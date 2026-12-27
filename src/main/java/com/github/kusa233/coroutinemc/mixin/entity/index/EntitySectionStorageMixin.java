@@ -1,4 +1,4 @@
-package com.github.kusa233.coroutinemc.mixin;
+package com.github.kusa233.coroutinemc.mixin.entity.index;
 
 import com.github.kusa233.coroutinemc.tick.EntityIndexSnapshot;
 import com.github.kusa233.coroutinemc.tick.TickScheduler;

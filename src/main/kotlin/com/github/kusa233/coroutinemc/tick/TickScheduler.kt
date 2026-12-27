@@ -2,8 +2,8 @@ package com.github.kusa233.coroutinemc.tick
 
 import com.github.kusa233.coroutinemc.config.CoroutineConfig
 import com.github.kusa233.coroutinemc.config.CoroutineType
-import com.github.kusa233.coroutinemc.mixin.PersistentEntitySectionManagerAccessor
-import com.github.kusa233.coroutinemc.mixin.ServerLevelAccessor
+import com.github.kusa233.coroutinemc.mixin.accessor.PersistentEntitySectionManagerAccessor
+import com.github.kusa233.coroutinemc.mixin.accessor.ServerLevelAccessor
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope

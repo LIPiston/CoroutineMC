@@ -1,4 +1,4 @@
-package com.github.kusa233.coroutinemc.mixin;
+package com.github.kusa233.coroutinemc.mixin.spawn;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
