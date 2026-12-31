@@ -2,6 +2,8 @@
 
 [English](README.md) | [中文](README_zh.md)
 
+> CoroutineMC is not yet complete, please report issues on GitHub and test it before considering adding it to your server.
+
 CoroutineMC (CMC) is a Minecraft optimization mod. It schedules tickable work onto platform threads through Kotlin coroutines (`Dispatchers.Default`) to parallelize it, and bundles assorted detail optimizations on top — the "coroutine" in the name is history, not a scope statement.
 
 The core mechanism: CMC collects the world's entities and block entities, distributes them evenly across its groups (count-balanced, the default), and ticks the groups concurrently, with the same strategy applied per dimension. Grouping by chunk (`atomic_chunk_tick`) and merging border-intersecting chunks (`neighbor_entity_tick`) are optional ordering modes — see the config section. Workers read the world through per-phase snapshots (chunks, the entity spatial index) and a phase-local block overlay; work that must stay on the server thread (entity tracker updates, chunk status changes) is queued and replayed at the phase barrier. Ideas are drawn from Folia and Leaves.

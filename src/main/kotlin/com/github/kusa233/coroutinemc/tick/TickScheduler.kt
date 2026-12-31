@@ -282,7 +282,7 @@ object TickScheduler {
         if (!inGroupedTick) return null
         if (currentServerLevel.get() != null) return null
         val overlay = blockOverlay ?: return null
-        val value = overlay.get(pos.asLong()) ?: return null
+        val value = overlay[pos.asLong()] ?: return null
         if (value !== BLOCK_REMOVED) {
             @Suppress("UNCHECKED_CAST")
             return value as BlockState
@@ -313,7 +313,7 @@ object TickScheduler {
         if (!inGroupedTick) return null
         if (currentServerLevel.get() != null) return null
         val overlay = blockOverlay ?: return null
-        val value = overlay.get(pos.asLong()) ?: return null
+        val value = overlay[pos.asLong()] ?: return null
         if (value === BLOCK_REMOVED) return null // fluid preserved: vanilla answer
         @Suppress("UNCHECKED_CAST")
         return (value as BlockState).fluidState

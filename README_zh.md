@@ -2,6 +2,8 @@
 
 [English](README.md) | [中文](README_zh.md)
 
+> CoroutineMC还尚不完善，请在GitHub提出issues，并在测试后再考虑加入你的服务器。
+
 CoroutineMC（CMC）是一个 Minecraft 优化模组。它使用 Kotlin 协程（`Dispatchers.Default`）把可 tick 的工作调度到平台线程实现并行，并附带各种细节优化——名字里的 "coroutine" 是历史，不代表只做协程。
 
 核心机制：CMC 收集世界中的实体与方块实体，把它们**均分到每个组**（按数量配平，默认行为）后并发 tick，多维度各自独立并行。按区块分组（`atomic_chunk_tick`）与边界邻近实体合并（`neighbor_entity_tick`）是可选的排序模式——见配置说明。Worker 通过每相位快照（区块、实体空间索引）和相位内方块覆盖层读取世界；必须留在服务器线程的工作（实体追踪器更新、区块状态变更）会被排队，在相位栅栏处重放。部分思路参考了 Folia 与 Leaves。

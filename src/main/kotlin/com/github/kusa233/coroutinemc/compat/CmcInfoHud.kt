@@ -51,7 +51,7 @@ object CmcInfoHud {
             var line: MutableComponent? = null
             for (ms in chunk) {
                 val text = loadText(ms, WORKER_YELLOW_MS, WORKER_RED_MS, WORKER_PURPLE_MS, withUnit = false)
-                line = if (line == null) text else line.append(Component.literal(" / ")).append(text)
+                line = line?.append(Component.literal(" / "))?.append(text) ?: text
             }
             if (line != null) lines.add(line)
         }
