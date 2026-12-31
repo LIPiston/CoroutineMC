@@ -2,11 +2,11 @@ package com.github.kusa233.coroutinemc.command
 
 import com.github.kusa233.coroutinemc.config.CoroutineType
 import com.github.kusa233.coroutinemc.tick.TickScheduler
-import com.mojang.brigadier.arguments.BoolArgumentType
 import com.mojang.brigadier.context.CommandContext
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
 import net.fabricmc.fabric.api.permission.v1.PermissionNode
 import net.fabricmc.fabric.api.permission.v1.PermissionPredicates
+import net.minecraft.commands.arguments.BooleanArgument
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
 import net.minecraft.network.chat.Component
@@ -32,6 +32,16 @@ object CoroutineMCCommand {
 
     private val PERMISSION = PermissionNode.of("coroutinemc", "command")
 
+    /**
+     * Boolean command argument. Minecraft 26.4.1 only accepts vanilla's
+     * serializable argument types in [Commands.argument]; a raw Brigadier
+     * [com.mojang.brigadier.arguments.BoolArgumentType] is rejected with
+     * "Invalid argument type" when the command tree is registered.
+     */
+    private fun boolArgument() = BooleanArgument.bool()
+
+    private fun getBool(context: CommandContext<CommandSourceStack>) = BooleanArgument.getBool(context, "value")
+
     fun register() {
         CommandRegistrationCallback.EVENT.register { dispatcher, _, _ ->
             dispatcher.register(
@@ -41,15 +51,15 @@ object CoroutineMCCommand {
                     .then(
                         Commands.literal("enabled")
                             .then(
-                                Commands.argument("value", BoolArgumentType.bool()).executes { context ->
-                                    setEnabled(context, BoolArgumentType.getBool(context, "value"))
+                                Commands.argument("value", boolArgument()).executes { context ->
+                                    setEnabled(context, getBool(context))
                                 }
                             )
                     )
                     .then(
                         Commands.literal("entities")
                             .then(
-                                Commands.argument("value", BoolArgumentType.bool()).executes { context ->
+                                Commands.argument("value", boolArgument()).executes { context ->
                                     toggle(context, "async_entities", TickScheduler::setEntitiesAsync)
                                 }
                             )
@@ -57,7 +67,7 @@ object CoroutineMCCommand {
                     .then(
                         Commands.literal("block_entities")
                             .then(
-                                Commands.argument("value", BoolArgumentType.bool()).executes { context ->
+                                Commands.argument("value", boolArgument()).executes { context ->
                                     toggle(context, "async_block_entities", TickScheduler::setBlockEntitiesAsync)
                                 }
                             )
@@ -75,7 +85,7 @@ object CoroutineMCCommand {
                                 1
                             }
                             .then(
-                                Commands.argument("value", BoolArgumentType.bool()).executes { context ->
+                                Commands.argument("value", boolArgument()).executes { context ->
                                     toggle(context, "neighbor_entity_tick", TickScheduler::setNeighborEntityTick)
                                 }
                             )
@@ -83,7 +93,7 @@ object CoroutineMCCommand {
                     .then(
                         Commands.literal("race_entity_retry")
                             .then(
-                                Commands.argument("value", BoolArgumentType.bool()).executes { context ->
+                                Commands.argument("value", boolArgument()).executes { context ->
                                     toggle(context, "race_entity_retry", TickScheduler::setRaceEntityRetry)
                                 }
                             )
@@ -108,7 +118,7 @@ object CoroutineMCCommand {
         key: String,
         setter: (Boolean) -> Unit
     ): Int {
-        val value = BoolArgumentType.getBool(context, "value")
+        val value = getBool(context)
         setter(value)
         val effective = if (TickScheduler.config.enabled) "" else " (ignored while enabled=false)"
         context.source.sendSuccess(
