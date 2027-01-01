@@ -773,7 +773,7 @@ object TickScheduler {
      * Partitions [items] into cost-balanced coroutine groups and ticks them
      * concurrently, according to [CoroutineConfig.atomicChunkTick]:
      *
-     *  - `true` (default): a chunk (the [keyOf] value) is an ATOMIC work
+     *  - `true`: a chunk (the [keyOf] value) is an ATOMIC work
      *    unit — all items of a chunk land in one group and keep their
      *    original vanilla order. Cross-item interactions inside a chunk
      *    (pushes, breeding, same-tile inventories) stay sequential. Chunks

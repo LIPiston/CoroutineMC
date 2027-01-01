@@ -36,7 +36,7 @@ class CoroutineConfig(
     var asyncBlockEntities: Boolean,
     /**
      * Controls whether one chunk's entities always tick in one group.
-     * `true` (recommended): same-chunk interactions (pushes, breeding,
+     * `true` same-chunk interactions (pushes, breeding,
      * inventories) keep vanilla order, but a dense chunk becomes one
      * oversized group — serialized like vanilla, less parallel.
      *
